@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONFIG VAULT</title>
+<style>
+:root{--cy:#00f0ff;--pk:#ff00a0;--gr:#00ff88;--bg:#05060f;--gl:rgba(15,20,40,.35);--bd:rgba(0,240,255,.25)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
+body{min-height:100vh;background:radial-gradient(circle at 15% 20%,rgba(255,0,160,.15),transparent 40%),radial-gradient(circle at 85% 80%,rgba(0,240,255,.15),transparent 40%),var(--bg);color:#e0f7ff;padding:32px 20px}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,240,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.04) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:-1;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 80%)}
+.wrap{max-width:1100px;margin:0 auto}
+/* Header */
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:var(--gl);backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:16px;position:relative;margin-bottom:36px;box-shadow:0 0 20px rgba(0,240,255,.15)}
+header::before{content:'';position:absolute;inset:-2px;background:linear-gradient(90deg,transparent,var(--cy),var(--pk),var(--cy),transparent);background-size:300% 100%;border-radius:18px;z-index:-1;animation:flow 4s linear infinite;opacity:.6}
+@keyframes flow{to{background-position:300% 50%}}
+.logo{font-size:1.4rem;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,var(--cy),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{-webkit-text-fill-color:var(--gr);color:var(--gr)}
+.st{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--gr);letter-spacing:1px}
+.dot{width:8px;height:8px;background:var(--gr);border-radius:50%;box-shadow:0 0 10px var(--gr);animation:pl 1.5s infinite}
+@keyframes pl{50%{opacity:.4}}
+/* Hero */
+.hero{text-align:center;margin-bottom:36px}
+.hero h1{font-size:clamp(1.5rem,4vw,2.4rem);letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#fff,var(--cy) 50%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.hero p{color:rgba(224,247,255,.5);font-size:.85rem;letter-spacing:1px}
+/* Grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+/* Card */
+.card{background:var(--gl);backdrop-filter:blur(24px);border:1px solid var(--bd);border-radius:20px;padding:26px;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.5),0 0 30px rgba(0,240,255,.08);transition:.3s}
+.card:hover{border-color:rgba(0,240,255,.6);box-shadow:0 8px 40px rgba(0,0,0,.6),0 0 50px rgba(0,240,255,.25);transform:translateY(-3px)}
+.card::before,.card::after{content:'';position:absolute;width:16px;height:16px;border:2px solid var(--cy);filter:drop-shadow(0 0 6px var(--cy))}
+.card::before{top:8px;left:8px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.card::after{bottom:8px;right:8px;border-left:0;border-top:0;border-bottom-right-radius:6px;border-color:var(--pk);filter:drop-shadow(0 0 6px var(--pk))}
+.ct{font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cy);margin-bottom:20px;display:flex;gap:8px;text-shadow:0 0 12px rgba(0,240,255,.6)}
+.ct::before{content:'>';color:var(--pk);animation:bl 1.2s step-end infinite}
+@keyframes bl{50%{opacity:0}}
+/* Upload */
+.uz{border:2px dashed rgba(0,240,255,.35);border-radius:14px;padding:32px 20px;text-align:center;cursor:pointer;background:rgba(0,240,255,.02);transition:.3s}
+.uz:hover,.uz.drag{border-color:var(--cy);background:rgba(0,240,255,.08);box-shadow:inset 0 0 30px rgba(0,240,255,.1)}
+.uz .ic{font-size:2.4rem;margin-bottom:8px;filter:drop-shadow(0 0 12px var(--cy))}
+.uz p{font-size:.82rem;color:rgba(224,247,255,.7);line-height:1.6}
+.uz strong{color:var(--cy)}
+.uz small{font-size:.68rem;color:rgba(224,247,255,.35);display:block;margin-top:6px}
+/* Files */
+.flist{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;padding-right:4px}
+.flist::-webkit-scrollbar{width:5px}.flist::-webkit-scrollbar-thumb{background:linear-gradient(var(--cy),var(--pk));border-radius:3px}
+.fi{display:flex;align-items:center;gap:12px;padding:10px 12px;background:rgba(0,240,255,.04);border:1px solid rgba(0,240,255,.15);border-radius:10px;position:relative;transition:.25s}
+.fi:hover{background:rgba(0,240,255,.08);border-color:rgba(0,240,255,.4);transform:translateX(3px)}
+.fi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cy),var(--pk));box-shadow:0 0 8px var(--cy)}
+.fi .ext{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.3);border-radius:7px;font-size:.65rem;font-weight:700;color:var(--cy);flex-shrink:0}
+.fi .nm{flex:1;min-width:0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi .sz{font-size:.68rem;color:rgba(224,247,255,.4)}
+.fi .x{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:rgba(255,0,160,.08);border:1px solid rgba(255,0,160,.3);border-radius:6px;color:var(--pk);cursor:pointer;font-size:.8rem;transition:.25s}
+.fi .x:hover{background:rgba(255,0,160,.2);box-shadow:0 0 12px rgba(255,0,160,.5)}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{background:rgba(0,240,255,.04);border:1px solid rgba(0,240,255,.15);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.2rem;color:var(--cy);text-shadow:0 0 12px rgba(0,240,255,.6)}
+.stat span{font-size:.62rem;color:rgba(224,247,255,.5);letter-spacing:1.5px;text-transform:uppercase}
+/* Form */
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(224,247,255,.6);margin-bottom:6px}
+input,select{width:100%;padding:10px 14px;background:rgba(0,240,255,.04);border:1px solid rgba(0,240,255,.2);border-radius:9px;color:#e0f7ff;font-size:.85rem;font-family:inherit;outline:none;transition:.3s}
+input:focus,select:focus{border-color:var(--cy);background:rgba(0,240,255,.08);box-shadow:0 0 18px rgba(0,240,255,.2)}
+select option{background:#0a0f1f}
+/* Toggle */
+.tr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(0,240,255,.08);font-size:.82rem;color:rgba(224,247,255,.8)}
+.tr:last-child{border:0}
+.tg{width:42px;height:22px;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.3);border-radius:11px;position:relative;cursor:pointer;transition:.3s}
+.tg::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:rgba(224,247,255,.4);border-radius:50%;transition:.3s}
+.tg.on{background:rgba(0,255,136,.2);border-color:var(--gr);box-shadow:0 0 12px rgba(0,255,136,.4)}
+.tg.on::after{left:22px;background:var(--gr);box-shadow:0 0 8px var(--gr)}
+/* Buttons */
+.btn{width:100%;padding:12px;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(255,0,160,.15));border:1px solid var(--cy);border-radius:10px;color:var(--cy);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:.3s;text-shadow:0 0 10px rgba(0,240,255,.6);box-shadow:0 0 20px rgba(0,240,255,.15)}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,240,255,.3),transparent);transform:translateX(-100%);transition:.6s}
+.btn:hover::before{transform:translateX(100%)}
+.btn:hover{border-color:var(--gr);color:var(--gr);box-shadow:0 0 35px rgba(0,255,136,.5);text-shadow:0 0 12px var(--gr)}
+.btn.pink{border-color:var(--pk);color:var(--pk);background:linear-gradient(135deg,rgba(255,0,160,.1),rgba(168,85,247,.1));text-shadow:0 0 10px rgba(255,0,160,.6)}
+.btn.pink:hover{color:#fff;box-shadow:0 0 35px rgba(255,0,160,.5)}
+/* Embed */
+.eb{margin-top:14px;background:rgba(5,6,15,.7);border:1px solid rgba(0,240,255,.2);border-radius:10px;padding:14px;font-size:.72rem;color:var(--gr);word-break:break-all;line-height:1.6;position:relative}
+.eb::before{content:'EMBED';position:absolute;top:-9px;left:14px;background:var(--bg);padding:0 6px;font-size:.6rem;color:var(--pk);letter-spacing:2px}
+.eb .h{color:var(--cy)}
+/* Preview */
+.pv{margin-top:20px;border:1px solid rgba(0,240,255,.2);border-radius:10px;overflow:hidden;background:#05060f}
+.pvh{display:flex;gap:6px;padding:9px 12px;background:rgba(0,240,255,.06);border-bottom:1px solid rgba(0,240,255,.15);font-size:.68rem;color:rgba(224,247,255,.5);letter-spacing:1px;align-items:center}
+.pvh .d{width:7px;height:7px;border-radius:50%}
+.pvh .r{background:#ff5f56}.pvh .y{background:#ffbd2e}.pvh .g{background:#27c93f}
+.pvb{padding:16px;font-size:.75rem;line-height:1.7;color:rgba(224,247,255,.7)}
+.pvb .k{color:var(--cy)}.pvb .s{color:var(--gr)}.pvb .n{color:var(--pk)}.pvb .c{color:rgba(224,247,255,.3);font-style:italic}
+/* Footer */
+footer{text-align:center;margin-top:40px;font-size:.7rem;color:rgba(224,247,255,.3);letter-spacing:2px;text-transform:uppercase}
+footer span{color:var(--cy);text-shadow:0 0 10px rgba(0,240,255,.5)}
+/* Scanline */
+.scan{position:fixed;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),transparent);opacity:.4;animation:sc 6s linear infinite;z-index:100;pointer-events:none}
+@keyframes sc{0%{top:0}100%{top:100%}}
+/* Toast */
+#toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;background:rgba(5,6,15,.95);border:1px solid var(--gr);border-radius:9px;color:var(--gr);font-size:.8rem;letter-spacing:1px;box-shadow:0 0 25px rgba(0,255,136,.4);transform:translateX(200%);transition:.4s;z-index:1000;text-shadow:0 0 8px var(--gr)}
+#toast.on{transform:translateX(0)}
+</style>
+</head>
+<body>
+<div class="scan"></div>
+<div class="wrap">
+
+  <header>
+    <div class="logo">CONFIG<span>VAULT</span></div>
+    <div class="st"><div class="dot"></div>SYSTEM ONLINE</div>
+  </header>
+
+  <div class="hero">
+    <h1>Chia Sẻ File Cấu Hình</h1>
+    <p>Upload • Share • Embed — Bảo mật, nhanh chóng</p>
+  </div>
+
+  <div class="grid">
+    <!-- Upload -->
+    <div class="card">
+      <div class="ct">Upload File</div>
+      <div class="uz" id="uz">
+        <div class="ic">⬆</div>
+        <p>Kéo thả file vào đây<br>hoặc <strong>click để chọn</strong></p>
+        <small>.json .yaml .toml .ini .conf .env</small>
+      </div>
+      <input type="file" id="fi" multiple hidden accept=".json,.yaml,.yml,.toml,.ini,.conf,.xml,.env,.txt">
+      <div class="flist" id="fl"></div>
+      <div class="stats">
+        <div class="stat"><b id="s1">0</b><span>Files</span></div>
+        <div class="stat"><b id="s2">0 B</b><span>Size</span></div>
+        <div class="stat"><b id="s3">0</b><span>Shared</span></div>
+      </div>
+    </div>
+
+    <!-- Config -->
+    <div class="card">
+      <div class="ct">Cấu Hình</div>
+      <div class="fg"><label class="fl">Tiêu đề</label><input id="ti" placeholder="VD: Nginx Production"></div>
+      <div class="fg"><label class="fl">Mô tả</label><input id="de" placeholder="Mô tả ngắn..."></div>
+      <div class="fg"><label class="fl">Chế độ</label>
+        <select id="mo">
+          <option value="public">🌐 Công khai</option>
+          <option value="link">🔗 Có link</option>
+          <option value="private">🔒 Riêng tư</option>
+        </select>
+      </div>
+      <div class="tr"><span>Cho phép tải xuống</span><div class="tg on" data-t></div></div>
+      <div class="tr"><span>Hiển thị embed</span><div class="tg on" data-t></div></div>
+      <div class="tr"><span>Tự xóa sau 7 ngày</span><div class="tg" data-t></div></div>
+      <button class="btn" id="bs" style="margin-top:16px">⚡ Tạo Link Chia Sẻ</button>
+      <div class="eb" id="eb"><code>&lt;<span class="h">iframe</span> src=<span class="h">"https://configvault.io/embed/abc123"</span> ...&gt;&lt;/<span class="h">iframe</span>&gt;</code></div>
+      <button class="btn pink" id="bc" style="margin-top:12px">📋 Copy Embed</button>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="card" style="margin-top:24px">
+    <div class="ct">Embed Preview</div>
+    <div class="pv">
+      <div class="pvh"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span style="margin-left:8px">config-vault-preview</span></div>
+      <div class="pvb">
+        <span class="c"># Cấu hình mẫu render tự động</span><br>
+        <span class="k">server</span> {<br>
+        &nbsp;&nbsp;<span class="k">listen</span> <span class="n">80</span>;<br>
+        &nbsp;&nbsp;<span class="k">server_name</span> <span class="s">"example.com"</span>;<br>
+        &nbsp;&nbsp;<span class="k">root</span> <span class="s">"/var/www/html"</span>;<br>
+        }
+      </div>
+    </div>
+  </div>
+
+  <footer><span>CONFIGVAULT</span> // Built for developers</footer>
+</div>
+<div id="toast">Đã copy!</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const uz=$('uz'),fi=$('fi'),fl=$('fl'),eb=$('eb'),toast=$('toast');
+let files=[],shares=0,tt;
+
+// Upload
+uz.onclick=()=>fi.click();
+uz.ondragover=e=>{e.preventDefault();uz.classList.add('drag')};
+uz.ondragleave=()=>uz.classList.remove('drag');
+uz.ondrop=e=>{e.preventDefault();uz.classList.remove('drag');add(e.dataTransfer.files)};
+fi.onchange=e=>{add(e.target.files);fi.value=''};
+
+function add(list){[...list].forEach(f=>{
+  if(files.some(x=>x.name===f.name&&x.size===f.size))return;
+  files.push({id:Date.now()+Math.random(),name:f.name,size:f.size,ext:(f.name.split('.').pop()||'FILE').toUpperCase().slice(0,4),file:f});
+});render()}
+
+const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
+
+function render(){
+  fl.innerHTML=files.map(f=>`
+    <div class="fi">
+      <div class="ext">${f.ext}</div>
+      <div class="nm">${esc(f.name)}<div class="sz">${fmt(f.size)}</div></div>
+      <div class="x" onclick="del(${f.id})">✕</div>
+    </div>`).join('');
+  $('s1').textContent=files.length;
+  $('s2').textContent=fmt(files.reduce((s,f)=>s+f.size,0));
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function del(id){files=files.filter(f=>f.id!==id);render();show('Đã xóa')}
+
+// Toggle
+document.querySelectorAll('[data-t]').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
+
+// Share
+$('bs').onclick=()=>{
+  if(!files.length)return show('⚠ Upload ít nhất 1 file!');
+  const t=($('ti').value||'config').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,20)||'config';
+  const m=$('mo').value,r=Math.random().toString(36).slice(2,8);
+  const u=`https://configvault.io/${m}/${t}-${r}`;
+  eb.innerHTML=`<code>&lt;<span class="h">iframe</span> src=<span class="h">"${u}/embed"</span> width=<span class="h">"100%"</span> height=<span class="h">"400"</span> frameborder=<span class="h">"0"</span>&gt;&lt;/<span class="h">iframe</span>&gt;</code>`;
+  $('s3').textContent=++shares;
+  show('✓ Đã tạo link!');
+};
+
+// Copy
+$('bc').onclick=()=>navigator.clipboard.writeText(eb.textContent.trim()).then(()=>show('Đã copy embed!'));
+
+// Toast
+function show(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+render();
+</script>
+</body>
+</html>
